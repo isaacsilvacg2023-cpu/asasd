@@ -1,0 +1,33 @@
+
+# ISAAC CLOUD PC - RDP
+# Criador de conexão remota
+
+Write-Host "=============================="
+Write-Host "      ISAAC CLOUD PC"
+Write-Host "=============================="
+
+$ip = Read-Host "Digite o IP Tailscale do PC remoto"
+
+if ($ip -notmatch '^100\.(\d{1,3}\.){2}\d{1,3}$') {
+    Write-Host "IP Tailscale inválido."
+    exit
+}
+
+$arquivo = "$env:USERPROFILE\Desktop\ISAAC-CLOUD-PC.rdp"
+
+$config = @"
+full address:s:$($ip):3389
+prompt for credentials:i:1
+screen mode id:i:2
+use multimon:i:0
+desktopwidth:i:1920
+desktopheight:i:1080
+session bpp:i:32
+authentication level:i:2
+"@
+
+Set-Content -Path $arquivo -Value $config
+
+Write-Host ""
+Write-Host "Arquivo RDP criado na sua Área de Trabalho!"
+Write-Host $arquivo
